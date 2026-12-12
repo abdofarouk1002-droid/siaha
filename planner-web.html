@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>planner</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVELO - Travel Planning</title>
+    <link rel="stylesheet" href="planning.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #ffd500;
+    color: #1d1d1f;
+    line-height: 1.6;
+}
+
+.top-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5ea;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #1d1d1f;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo i {
+    color: #0e0b6a;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #0c134e;
+}
+
+.plan-hero,
+.section-box {
+    max-width: 1200px;
+    margin: 32px auto;
+}
+
+.plan-hero {
+    background: #060654;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.pill {
+    display: inline-block;
+ background: #ffbf00;
+    color: #ffffff;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.plan-hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.plan-hero p {
+    color: #d9d9d9;
+    max-width: 540px;
+}
+
+.hero-img {
+    width: 340px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.section-box {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px;
+    border: 1px solid #ececef;
+}
+
+.section-box h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.builder-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+}
+
+.builder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.field select,
+.field input[type="number"] {
+    padding: 11px 12px;
+    border: 1px solid #d1d1d6;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #ffffff;
+}
+
+.addons-group {
+    display: grid;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #ececef;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.total-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f5f7;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-top: 6px;
+}
+
+.total-amount {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffbf00;
+}
+
+.btn-primary {
+ background: #070d5b;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #ffbf00;;
+}
+
+.itinerary-preview {
+    background: #090976;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.itinerary-preview h3 {
+    margin-bottom: 16px;
+    color: #ffbf00;
+}
+
+.schedule-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.schedule-list li {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pkg-card {
+    border: 1px solid #e5e5ea;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.pkg-price {
+    font-size: 24px;
+    font-weight: bold;
+    color:#ffbf00;
+    margin-bottom: 12px;
+}
+
+.btn-outline {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #1d1d1f;
+    background: transparent;
+    color: #0f0f68;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+    background: #1d1d1f;
+    color: #ffffff;
+}
+
+.feedback-msg {
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #e7f6ec;
+    color: #176b3a;
+    font-weight: 500;
+}
+
+.saved-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.saved-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid #ececef;
+    border-radius: 10px;
+}
+
+.remove-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: #6e6e73;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .plan-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-img {
+        width: 100%;
+        max-width: 340px;
+    }
+    .builder-layout,
+    .packages-grid,
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<body>
+    <header class="top-header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane"></i>
+                <span>TRAVELO</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#builder-section">Trip Builder</a></li>
+                <li><a href="#packages-section">Expert Packages</a></li>
+                <li><a href="#saved-plans">Saved Plans (<span id="plans-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="plan-hero">
+        <div class="hero-text">
+            <span class="pill">Travel Planning</span>
+            <h1>Your Custom Itinerary, Planned by Experts</h1>
+            <p>Pick your destination, stay duration, hotel tier, and local add-ons to generate a ready-to-go daily schedule.</p>
+        </div>
+        <img src="planner.webp" alt="Travel Planning Map and Notebook" class="hero-img">
+    </section>
+
+    <!-- أداة بناء جدول الرحلة التفاعلية -->
+    <section id="builder-section" class="section-box">
+        <h2>Custom Itinerary Builder</h2>
+        <div class="builder-layout">
+            <form id="plan-builder-form" class="builder-form">
+                <div class="field">
+                    <label for="plan-city">Destination City</label>
+                    <select id="plan-city">
+                        <option value="Dubai" data-rate="140">Dubai, UAE ($140/day base)</option>
+                        <option value="Cairo" data-rate="95">Cairo, Egypt ($95/day base)</option>
+                        <option value="Paris" data-rate="190">Paris, France ($190/day base)</option>
+                        <option value="Tokyo" data-rate="210">Tokyo, Japan ($210/day base)</option>
+                    </select>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="plan-days">Duration (Days)</label>
+                        <input type="number" id="plan-days" min="2" max="14" value="4" required>
+                    </div>
+                    <div class="field">
+                        <label for="hotel-tier">Hotel Tier</label>
+                        <select id="hotel-tier">
+                            <option value="0">3-Star Boutique (+$0/day)</option>
+                            <option value="80">4-Star City Hotel (+$80/day)</option>
+                            <option value="200">5-Star Luxury Resort (+$200/day)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Optional Add-ons</label>
+                    <div class="addons-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" class="addon-check" value="120" data-name="Airport VIP Transfers">
+                            <span>Airport VIP Transfers (+$120)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" class="addon-check" value="180" data-name="Private Local Guide">
+                            <span>Private Local Guide (+$180)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" class="addon-check" value="95" data-name="Museum & Attraction Pass">
+                            <span>Museum &amp; Attraction Pass (+$95)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="total-bar">
+                    <div>
+                        <span style="font-size: 13px; color: #666;">Estimated Plan Total</span>
+                        <div class="total-amount" id="plan-total">$560</div>
+                    </div>
+                    <button type="submit" class="btn-primary">Save Custom Plan</button>
+                </div>
+            </form>
+
+            <!-- معاينة الجدول اليومي -->
+            <div class="itinerary-preview">
+                <h3>Generated Daily Schedule</h3>
+                <ul id="daily-schedule-list" class="schedule-list"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- باقات التخطيط الجاهزة -->
+    <section id="packages-section" class="section-box">
+        <h2>Ready-Made Expert Packages</h2>
+        <div class="packages-grid">
+            <div class="pkg-card">
+                <div>
+                    <h3>Weekend Escape (3 Days)</h3>
+                    <p>Handpicked 4-star hotel, airport pickup, and top 5 must-visit spots mapped out.</p>
+                </div>
+                <div>
+                    <div class="pkg-price">$300</div>
+                    <button class="btn-outline" onclick="quickSavePackage('Weekend Escape (3 Days)', 300)">Choose Package</button>
+                </div>
+            </div>
+
+            <div class="pkg-card">
+                <div>
+                    <h3>Full Week Explorer (7 Days)</h3>
+                    <p>Complete day-by-day route, restaurant reservations, and skip-the-line tickets.</p>
+                </div>
+                <div>
+                    <div class="pkg-price">$750</div>
+                    <button class="btn-outline" onclick="quickSavePackage('Full Week Explorer (7 Days)', 750)">Choose Package</button>
+                </div>
+            </div>
+
+            <div class="pkg-card">
+                <div>
+                    <h3>VIP Concierge Trip</h3>
+                    <p>Private chauffeur, luxury stays, and 24/7 dedicated travel planner on WhatsApp.</p>
+                </div>
+                <div>
+                    <div class="pkg-price">$1,400</div>
+                    <button class="btn-outline" onclick="quickSavePackage('VIP Concierge Trip', 1400)">Choose Package</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الخطط المحفوظة -->
+    <section id="saved-plans" class="section-box">
+        <h2>Your Saved Travel Plans</h2>
+        <div id="plan-feedback" class="feedback-msg" style="display: none;"></div>
+        <ul id="saved-plans-list" class="saved-list"></ul>
+    </section>
+
+    <footer class="footer">
+        <p>TRAVELO CENTRAL OFFICE • 3886 WELLINGTON STREET</p>
+    </footer>
+
+    <script src="planning.js"></script>
+</body>
+</html>
+</body>
+</html>

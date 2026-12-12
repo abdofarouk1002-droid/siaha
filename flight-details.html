@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Details</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVELO - Flight Bookings</title>
+    <link rel="stylesheet" href="flights.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5bc04;
+    color: #1d1d1f;
+    line-height: 1.6;
+}
+
+.top-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5ea;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #1d1d1f;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo i {
+    color: #081c64;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #080f40;
+}
+
+.flight-hero,
+.section-box {
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+.flight-hero {
+    background: #090e5b;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.pill {
+    display: inline-block;
+    background: #ffbf00;
+    color: #ffffff;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.flight-hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.flight-hero p {
+    color: #d9d9d9;
+    max-width: 540px;
+}
+
+.hero-img {
+    width: 340px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.section-box {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px;
+    border: 1px solid #ececef;
+}
+
+.section-box h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.field select,
+.field input {
+    padding: 11px 12px;
+    border: 1px solid #d1d1d6;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #ffffff;
+}
+
+.align-end {
+    justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-select {
+    background: #f0b800;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-select:hover {
+    background: #f4b300;
+}
+
+.btn-select {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.results-list {
+    margin-top: 24px;
+    display: grid;
+    gap: 14px;
+}
+
+.flight-card {
+    border: 1px solid #e5e5ea;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #fafafa;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #ececef;
+}
+
+.comparison-table th {
+    background: #f5f5f7;
+    font-size: 14px;
+}
+
+.price-cell {
+    font-weight: bold;
+    color: #ecb100;
+    font-size: 17px;
+}
+
+.booking-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #f5f5f7;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.feedback-msg {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #e7f6ec;
+    color: #176b3a;
+    font-weight: 500;
+}
+
+.bookings-list {
+    list-style: none;
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+}
+
+.bookings-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid #ececef;
+    border-radius: 10px;
+}
+
+.remove-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: #6e6e73;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .flight-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-img {
+        width: 100%;
+        max-width: 340px;
+    }
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+    .flight-card,
+    .booking-summary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+<body>
+    <header class="top-header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane"></i>
+                <span>TRAVELO</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#search-section">Search Flights</a></li>
+                <li><a href="#classes-section">Cabin Classes</a></li>
+                <li><a href="#my-bookings">Bookings (<span id="bookings-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="flight-hero">
+        <div class="hero-text">
+            <span class="pill">Flight Bookings</span>
+            <h1>Find & Book Flights Without Hassle</h1>
+            <p>Compare cabin classes, search routes, and lock in clear fares with 24-hour free cancellation.</p>
+        </div>
+        <img src="air.webp" alt="Airplane flying over clouds" class="hero-img">
+    </section>
+
+    <!-- نموذج البحث عن الرحلات -->
+    <section id="search-section" class="section-box">
+        <h2>Search Flights</h2>
+        <form id="flight-search-form" class="search-grid">
+            <div class="field">
+                <label for="from-airport">From</label>
+                <select id="from-airport" required>
+                    <option value="AUH">Abu Dhabi (AUH)</option>
+                    <option value="CAI">Cairo (CAI)</option>
+                    <option value="DXB">Dubai (DXB)</option>
+                    <option value="LHR">London (LHR)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="to-airport">To</label>
+                <select id="to-airport" required>
+                    <option value="LHR">London (LHR)</option>
+                    <option value="DXB">Dubai (DXB)</option>
+                    <option value="CDG">Paris (CDG)</option>
+                    <option value="HND">Tokyo (HND)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="trip-type">Trip Type</label>
+                <select id="trip-type">
+                    <option value="Round Trip">Round Trip</option>
+                    <option value="One Way">One Way</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="depart-date">Departure Date</label>
+                <input type="date" id="depart-date" required>
+            </div>
+
+            <div class="field">
+                <label for="passengers">Passengers</label>
+                <input type="number" id="passengers" min="1" max="10" value="1" required>
+            </div>
+
+            <div class="field align-end">
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Flights
+                </button>
+            </div>
+        </form>
+
+        <div id="search-results" class="results-list"></div>
+    </section>
+
+    <!-- جدول مقارنة الدرجات -->
+    <section id="classes-section" class="section-box">
+        <h2>Cabin Class Comparison</h2>
+        <div class="table-wrap">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Cabin Class</th>
+                        <th>Baggage Allowance</th>
+                        <th>Date Change Policy</th>
+                        <th>Estimated Fare</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Economy Saver</strong></td>
+                        <td>7 kg cabin + 23 kg checked</td>
+                        <td>Change fee applies</td>
+                        <td class="price-cell">dhs:450</td>
+                        <td><button class="btn-select" onclick="selectClass('Economy Saver', 450)">Select</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Economy Flex</strong></td>
+                        <td>7 kg cabin + 30 kg checked</td>
+                        <td>1 free date change</td>
+                        <td class="price-cell">dhs:620</td>
+                        <td><button class="btn-select" onclick="selectClass('Economy Flex', 620)">Select</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Class</strong></td>
+                        <td>2 × 32 kg checked + lounge access</td>
+                        <td>Free change &amp; refund</td>
+                        <td class="price-cell">dhs:1,150</td>
+                        <td><button class="btn-select" onclick="selectClass('Business Class', 1150)">Select</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ملخص الحجز المختار وحفظ الحجوزات -->
+    <section id="my-bookings" class="section-box">
+        <div class="booking-summary">
+            <div>
+                <h3>Selected Fare Summary</h3>
+                <p id="selected-summary-text">Economy Saver — Base fare: $450 per passenger</p>
+            </div>
+            <button id="confirm-flight-btn" class="btn-primary">Book Selected Fare</button>
+        </div>
+        <div id="booking-feedback" class="feedback-msg" style="display: none;"></div>
+
+        <h3 style="margin-top: 28px;">Saved Flight Bookings</h3>
+        <ul id="saved-bookings-list" class="bookings-list"></ul>
+    </section>
+
+    <footer class="footer">
+        <p>TRAVELO CENTRAL OFFICE • 3886 WELLINGTON STREET</p>
+    </footer>
+
+    <script src="flights.js"></script>
+</body>
+</html>
+</body>
+</html>
