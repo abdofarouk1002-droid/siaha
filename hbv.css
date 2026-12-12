@@ -260,3 +260,51 @@ color: #1d1d1f;
   font-size: 14px;
   color: #888888;
 }
+
+
+/* Responsive Design */
+
+/* للموبايل */
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* للتابلت */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+        width: 90%;
+        margin: auto;
+    }
+}
+
+/* للكمبيوتر */
+@media (min-width: 1025px) {
+    .container {
+        width: 85%;
+        margin: auto;
+    }
+}
